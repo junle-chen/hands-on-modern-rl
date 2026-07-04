@@ -140,7 +140,7 @@ veRL 是第一个把这些维度都做成可配置的框架。DeepSpeed-Chat、O
 | **推理后端** | vLLM/SGLang | vLLM | TRT-LLM | HF generate |
 | **典型规模** | 8-1024 GPU | 8-256 GPU | 8-512 GPU | 1-8 GPU |
 
-[第 7 章 GRPO 实践](../chapter09_grpo_rlvr/grpo-practice-and-mechanism) 用的就是 veRL。
+[第 16 章 GRPO 实践](../chapter18_grpo/grpo-practice-and-mechanism) 用的就是 veRL。
 
 ## 36.2 OpenRLHF / NeMo-Aligner / TRL 对比
 
@@ -570,7 +570,7 @@ GPU 3: expert 9,10,11   ──┘
 
 #### 3. Token 级 IS 方差大
 
-[GRPO 家族](../chapter09_grpo_rlvr/grpo-family) 提到——MoE 下不同 token 路由到不同 expert，token 级 importance sampling 比率波动剧烈，梯度方差大。
+[GRPO 家族](../chapter18_grpo/grpo-family) 提到——MoE 下不同 token 路由到不同 expert，token 级 importance sampling 比率波动剧烈，梯度方差大。
 
 **解决**：**GSPO（Group Sequence Policy Optimization）**——把 IS 比率从 token 级改成序列级：
 
