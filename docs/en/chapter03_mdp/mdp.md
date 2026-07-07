@@ -206,11 +206,19 @@ then any policy that never terminates has $G_t = \infty$, making policies imposs
 
 $$G_t \leq R_{\max} \sum_{k=0}^{\infty} \gamma^k = \frac{R_{\max}}{1 - \gamma}$$
 
-| $\gamma$ | Upper bound     | Interpretation                       |
-| -------- | --------------- | ------------------------------------ |
-| 0.9      | $10 R_{\max}$   | mostly cares about ~10 future steps  |
-| 0.99     | $100 R_{\max}$  | cares about ~100 future steps        |
-| 0.999    | $1000 R_{\max}$ | almost equal-weight over ~1000 steps |
+| $\gamma$ | Upper bound     | Effective horizon $1/(1-\gamma)$ |
+| -------- | --------------- | ---------------------------------- |
+| 0.9      | $10 R_{\max}$   | about 10 steps                     |
+| 0.99     | $100 R_{\max}$  | about 100 steps                    |
+| 0.999    | $1000 R_{\max}$ | about 1000 steps                   |
+
+The value $1/(1-\gamma)$ is not a hard cutoff. It is the **effective horizon** of the geometric discount. If rewards are constant, the first $H=1/(1-\gamma)$ steps contribute roughly this fraction of the total discounted weight:
+
+$$
+1 - \gamma^H \approx 1 - e^{-1} \approx 63.2\%
+$$
+
+For example, when $\gamma=0.9$, the first 10 steps contribute $1-0.9^{10}\approx65.1\%$ of the total discounted weight. Rewards after step 10 still affect $G_t$; their weights just continue to decay as $\gamma^k$.
 
 **Economic interpretation.** Even in finite-horizon tasks, discounting can be meaningful. In economics this is the time value of money: 100 dollars today is worth more than 100 dollars next year because you can invest the money in the meantime. $\gamma$ quantifies the preference for receiving reward earlier rather than later.
 
